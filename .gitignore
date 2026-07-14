@@ -1,0 +1,13 @@
+# Data & secrets — never committed
+data/
+**/API_keys/
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+
+# Runtime state
+*checkpoint.json
