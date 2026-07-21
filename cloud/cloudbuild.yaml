@@ -1,0 +1,12 @@
+# Submit with:  gcloud builds submit --config cloudbuild.yaml .   (run from cloud/)
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'europe-west4-docker.pkg.dev/moodies-475114/pipeline-repo/moodies-pipeline:latest'
+      - '-f'
+      - 'Dockerfile'
+      - '.'
+images:
+  - 'europe-west4-docker.pkg.dev/moodies-475114/pipeline-repo/moodies-pipeline:latest'

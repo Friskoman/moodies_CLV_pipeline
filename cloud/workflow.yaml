@@ -1,0 +1,11 @@
+main:
+  steps:
+    - run_pipeline:
+        call: http.post
+        args:
+          url: ${"https://run.googleapis.com/v2/projects/moodies-475114/locations/europe-west4/jobs/moodies-pipeline:run"}
+          auth:
+            type: OAuth2
+        result: response
+    - return_result:
+        return: ${response}
