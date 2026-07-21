@@ -28,7 +28,7 @@ results to BigQuery (`moodies-475114.Moodies`). The Streamlit dashboard reads th
 
 `shared/` is a small leaf library (paths, BigQuery access, channel identity, RFM helpers) used
 by both sides. It is **duplicated** into each folder so `cloud/` is a drop-in Docker build
-context — the Dockerfile just copies the folders next to it.
+context the Dockerfile just copies the folders next to it.
 
 ## Run the cloud pipeline (container)
 
@@ -50,5 +50,5 @@ python -m streamlit run dashboard/streamlit_app.py    # view the dashboard
 
 > **Data:** the cloud pipeline is BigQuery-native (it reads and writes
 > `moodies-475114.Moodies` directly). Local research and the dashboard currently use a
-> **parquet cache** under `data/temp_data/` (gitignored — never committed), built from
+> **parquet cache** under `data/temp_data/` (gitignored never committed), built from
 > BigQuery/Shopify. Credentials live under `data/API_keys/` (also gitignored).
